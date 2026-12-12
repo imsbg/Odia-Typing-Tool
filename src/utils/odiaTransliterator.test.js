@@ -78,6 +78,12 @@ test('Canonical examples including k -> କ/କ୍, thik -> ଠିକ/ଥିକ/
   const algSangha = transliterateAlgorithmic('sangha');
   assert.ok(algSangha.includes('ସଙ୍ଘ'), `Algorithmic candidates for sangha: ${algSangha.join(', ')}`);
 
+  assert.equal(getLocalOdiaSuggestions('sampurna').suggestions[0], 'ସମ୍ପୂର୍ଣ୍ଣ');
+  assert.equal(getLocalOdiaSuggestions('sampurnna').suggestions[0], 'ସମ୍ପୂର୍ଣ୍ଣ');
+  assert.equal(getLocalOdiaSuggestions('rnna').suggestions[0], 'ର୍ଣ୍ଣ');
+  assert.ok(transliterateAlgorithmic('barna').includes('ବର୍ଣ୍ଣ'));
+  assert.ok(transliterateAlgorithmic('sampurnna').includes('ସମ୍ପୁର୍ଣ୍ଣ') || transliterateAlgorithmic('sampurnna').includes('ସମ୍ପୂର୍ଣ୍ଣ'));
+
   // Ensure archaic ଵ is removed from Barnabodha dataset
   assert.equal(
     BARNABODHA_DATA.byanjanabarna.some((item) => item.char === 'ଵ'),
@@ -205,6 +211,9 @@ test('Standalone GitHub Pages /docs bundle works cleanly in pure JS with zero De
   assert.ok(khya.includes('ଖ୍ୟ') && khya.includes('ଖ୍ୟା') && khya.includes('କ୍ଷ'));
   assert.equal(sandbox.OdiaTool.getLocalOdiaSuggestions('ebn').suggestions[0], 'ଏବଂ');
   assert.equal(sandbox.OdiaTool.getLocalOdiaSuggestions('aangya').suggestions[0], 'ଆଜ୍ଞା');
+  assert.equal(sandbox.OdiaTool.getLocalOdiaSuggestions('sampurna').suggestions[0], 'ସମ୍ପୂର୍ଣ୍ଣ');
+  assert.equal(sandbox.OdiaTool.getLocalOdiaSuggestions('sampurnna').suggestions[0], 'ସମ୍ପୂର୍ଣ୍ଣ');
+  assert.equal(sandbox.OdiaTool.getLocalOdiaSuggestions('rnna').suggestions[0], 'ର୍ଣ୍ଣ');
 
   for (const [key, val] of Object.entries(sandbox.OdiaTool.UI_STRINGS.or)) {
     assert.equal(

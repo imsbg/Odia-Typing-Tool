@@ -460,6 +460,12 @@ export const ODIA_DICTIONARY = {
   parishrama: ['ପରିଶ୍ରମ', 'ପରିଶ୍ରମୀ'],
   sahajya: ['ସାହାଯ୍ୟ', 'ସାହାଯ୍ୟରେ'],
   dhanyawad: ['ଧନ୍ୟବାଦ', 'ଧନ୍ୟବାଦରେ'],
+  sampurna: ['ସମ୍ପୂର୍ଣ୍ଣ'],
+  sampurnna: ['ସମ୍ପୂର୍ଣ୍ଣ'],
+  purna: ['ପୂର୍ଣ୍ଣ', 'ପୂର୍ଣ୍ଣମୀ'],
+  purnna: ['ପୂର୍ଣ୍ଣ', 'ପୂର୍ଣ୍ଣମୀ'],
+  rnna: ['ର୍ଣ୍ଣ', 'ର୍ନ୍ନ'],
+  rna: ['ର୍ଣ୍ଣ', 'ର୍ଣ', 'ର୍ନ'],
 };
 
 const VOWEL_TOKENS = [
@@ -523,6 +529,8 @@ const CONSONANT_TOKENS = [
   { roman: 'ndh', primary: 'ନ୍ଧ', alternates: ['ଣ୍ଢ'] },
   { roman: 'mph', primary: 'ମ୍ଫ', alternates: ['ଂଫ'] },
   { roman: 'mbh', primary: 'ମ୍ଭ', alternates: ['ଂଭ'] },
+  { roman: 'rnn', primary: 'ର୍ଣ୍ଣ', alternates: ['ର୍ନ୍ନ'] },
+  { roman: 'rn', primary: 'ର୍ଣ୍ଣ', alternates: ['ର୍ଣ', 'ର୍ନ', 'ରନ'] },
   { roman: 'kh', primary: 'ଖ', alternates: ['କ'] },
   { roman: 'gh', primary: 'ଘ', alternates: ['ଗ'] },
   { roman: 'ng', primary: 'ଙ୍ଗ', alternates: ['ଂଗ', 'ଙ'] },
