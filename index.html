@@ -83,12 +83,13 @@
             if (twUrl) twUrl.setAttribute('content', selfUrl);
           }
 
+          var assetVer = 'v=20261212b';
           var link = document.createElement('link');
           link.rel = 'stylesheet';
-          link.href = './docs/styles.css';
+          link.href = './docs/styles.css?' + assetVer;
           document.head.appendChild(link);
 
-          fetch('./docs/index.html')
+          fetch('./docs/index.html?' + assetVer, { cache: 'no-cache' })
             .then(function (res) {
               if (!res.ok) throw new Error('Failed to load docs/index.html');
               return res.text();
@@ -100,9 +101,9 @@
               document.body.className = '';
               document.body.innerHTML = '';
               document.body.appendChild(document.importNode(appRoot, true));
-              loadScriptSeq('./docs/js/odiaData.js', function () {
-                loadScriptSeq('./docs/js/odiaEngine.js', function () {
-                  loadScriptSeq('./docs/js/app.js');
+              loadScriptSeq('./docs/js/odiaData.js?' + assetVer, function () {
+                loadScriptSeq('./docs/js/odiaEngine.js?' + assetVer, function () {
+                  loadScriptSeq('./docs/js/app.js?' + assetVer);
                 });
               });
             })
