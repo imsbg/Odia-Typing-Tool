@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="or">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Odia Typing Tool - Odia Bhasa App</title>
+    <meta
+      name="description"
+      content="Odia Typing Tool - Odia Bhasa App — Free, ad-free English to Odia phonetic typing software with predictive Odia script suggestions, Barnabodha explorer, and dark mode."
+    />
+    <meta
+      name="keywords"
+      content="Odia Typing Tool - Odia Bhasa App, Odia Typing Tool, Odia Bhasa App, Odia typing, English to Odia typing, ଓଡ଼ିଆ ଟାଇପିଂ, ଓଡ଼ିଆ ଭାଷା ଆପ୍, Utkal Lipi, ବର୍ଣ୍ଣବୋଧ, Sandeep Biswal G, Odia transliteration, phonetic Odia keyboard"
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="Sandeep Biswal G" />
+    <meta name="theme-color" content="#C2410C" />
+    <link rel="canonical" href="https://imsbg.github.io/Odia-Typing-Tool/" />
+
+    <!-- OpenGraph Social Cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://imsbg.github.io/Odia-Typing-Tool/" />
+    <meta property="og:title" content="Odia Typing Tool - Odia Bhasa App" />
+    <meta
+      property="og:description"
+      content="Free, ad-free English to Odia phonetic typing tool with instant predictive Odia script suggestions and complete Barnabodha explorer by Sandeep Biswal G."
+    />
+    <meta property="og:site_name" content="Odia Typing Tool - Odia Bhasa App" />
+    <meta property="og:image" content="https://imsbg.github.io/odiabhasa/images/app.png" />
+    <meta property="og:image:alt" content="Odia Typing Tool - Odia Bhasa App" />
+    <meta property="og:locale" content="or_IN" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- Twitter / X Social Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://imsbg.github.io/Odia-Typing-Tool/" />
+    <meta name="twitter:title" content="Odia Typing Tool - Odia Bhasa App" />
+    <meta
+      name="twitter:description"
+      content="Free, ad-free English to Odia phonetic typing tool with instant predictive Odia script suggestions and complete Barnabodha explorer by Sandeep Biswal G."
+    />
+    <meta name="twitter:image" content="https://imsbg.github.io/odiabhasa/images/app.png" />
+
+    <!-- Inline SVG Favicon with Odia "ଓ" Monogram -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C2410C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold' font-size='38'%3Eଓ%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lora:wght@600;700&family=Noto+Sans+Oriya:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app-root" class="app-shell">
+      <!-- Top Bar -->
+      <header class="top-header">
+        <div class="container header-inner">
+          <a href="#studio-workspace" id="brand-link" class="brand-link">
+            <span aria-hidden="true" class="brand-emblem font-odia">ଓ</span>
+            <span id="brand-short" class="font-odia brand-text-mobile"></span>
+            <span id="brand-full" class="font-odia brand-text-desktop"></span>
+          </a>
+
+          <nav aria-label="Primary Navigation" class="desktop-nav font-odia">
+            <a href="#studio-workspace" data-nav="studio" class="nav-link active" id="nav-studio"></a>
+            <a href="#typing-chart" data-nav="keymap" class="nav-link" id="nav-keymap"></a>
+            <a href="#barnabodha-explorer" data-nav="barnabodha" class="nav-link" id="nav-barnabodha"></a>
+            <a href="#typing-history" data-nav="history" class="nav-link" id="nav-history"></a>
+            <a href="#phrases-and-snippets" data-nav="phrases" class="nav-link" id="nav-templates"></a>
+          </nav>
+
+          <div class="header-actions">
+            <a
+              href="https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="top-download-btn"
+              class="btn-primary font-odia"
+            >
+              <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+              <span id="top-download-label"></span>
+            </a>
+
+            <button type="button" id="theme-toggle-btn" class="btn-outline font-odia">
+              <span id="theme-icon-wrap" aria-hidden="true"></span>
+              <span id="theme-label" class="theme-label-text"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="container main-content">
+        <!-- Mobile & Tablet Page Switcher -->
+        <div role="navigation" aria-label="Mobile Page Switcher" class="mobile-page-switcher">
+          <button type="button" id="mobile-tab-studio" class="mobile-switch-btn active font-odia"></button>
+          <button type="button" id="mobile-tab-keymap" class="mobile-switch-btn font-odia"></button>
+        </div>
+
+        <!-- VIEW 1: STUDIO VIEW -->
+        <div id="studio-view" class="view-section">
+          <!-- Studio Controls Ribbon -->
+          <section aria-label="Studio Controls" class="card studio-ribbon">
+            <div class="ribbon-copy">
+              <div class="kicker-row font-odia" id="hero-kickers"></div>
+              <h1 id="hero-title" class="hero-title font-serif-display font-odia"></h1>
+              <p id="hero-subtitle" class="hero-subtitle font-odia"></p>
+            </div>
+
+            <div class="ribbon-controls">
+              <div role="group" aria-label="Interface Language Switch" class="segmented-group">
+                <svg viewBox="0 0 24 24" class="icon-sm muted-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                <button type="button" id="lang-or-btn" class="seg-btn font-odia"></button>
+                <button type="button" id="lang-en-btn" class="seg-btn font-odia"></button>
+              </div>
+
+              <div role="group" aria-label="Transliteration Engine Mode" class="segmented-group">
+                <button type="button" id="engine-default-btn" class="seg-btn font-odia"></button>
+                <button type="button" id="engine-hybrid-btn" class="seg-btn font-odia"></button>
+                <button type="button" id="engine-both-btn" class="seg-btn font-odia"></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2-Column Split Studio -->
+          <div id="studio-workspace" class="studio-grid">
+            <!-- Left Column: Phonetic Editor -->
+            <section aria-label="Odia Phonetic Writing Studio" class="card editor-panel">
+              <div class="editor-inner">
+                <div class="editor-toolbar">
+                  <div class="toolbar-top-row">
+                    <div role="group" aria-label="Typing Language Mode" class="segmented-group">
+                      <button type="button" id="mode-odia-btn" class="seg-btn font-odia"></button>
+                      <button type="button" id="mode-english-btn" class="seg-btn font-odia"></button>
+                    </div>
+
+                    <div role="group" aria-label="Editor Text Size" class="segmented-group">
+                      <button type="button" id="font-normal-btn" class="seg-btn font-odia"></button>
+                      <button type="button" id="font-large-btn" class="seg-btn font-odia"></button>
+                      <button type="button" id="font-xlarge-btn" class="seg-btn font-odia"></button>
+                    </div>
+                  </div>
+
+                  <div class="toolbar-actions-row">
+                    <div class="doc-actions-left">
+                      <button type="button" id="undo-btn" class="btn-outline-sm font-odia" disabled>
+                        <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+                        <span class="btn-label-desktop" id="undo-label"></span>
+                      </button>
+                      <button type="button" id="redo-btn" class="btn-outline-sm font-odia" disabled>
+                        <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+                        <span class="btn-label-desktop" id="redo-label"></span>
+                      </button>
+                      <button type="button" id="clear-btn" class="btn-outline-sm btn-danger font-odia" disabled>
+                        <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                        <span class="btn-label-desktop" id="clear-label"></span>
+                      </button>
+                      <button type="button" id="download-txt-btn" class="btn-outline-sm font-odia" disabled>
+                        <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                        <span id="download-txt-label"></span>
+                      </button>
+                    </div>
+
+                    <button type="button" id="copy-text-btn" class="btn-primary-sm font-odia" disabled>
+                      <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                      <span id="copy-text-label"></span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Mobile-first flex stack: suggestions above textarea on mobile, below on desktop -->
+                <div class="editor-stack">
+                  <div class="textarea-wrap">
+                    <label for="odia-editor-textarea" id="textarea-sr-label" class="sr-only"></label>
+                    <textarea
+                      id="odia-editor-textarea"
+                      rows="7"
+                      autocapitalize="none"
+                      autocorrect="off"
+                      spellcheck="false"
+                      class="editor-textarea font-odia size-large"
+                    ></textarea>
+                  </div>
+
+                  <div
+                    id="suggestion-dock"
+                    aria-live="polite"
+                    aria-label="Predictive Odia script suggestions"
+                    class="suggestion-dock"
+                  >
+                    <div class="suggestion-top-row">
+                      <div id="suggestion-chips" class="suggestion-chips"></div>
+                      <div id="active-mode-status" class="active-mode-status font-odia"></div>
+                    </div>
+                    <div class="suggestion-bottom-row">
+                      <div class="stats-row font-odia">
+                        <span id="word-char-counts"></span>
+                        <button type="button" id="inline-save-note-btn" class="inline-link-btn font-odia hidden"></button>
+                      </div>
+                      <div id="suggestion-hint" class="suggestion-hint font-odia"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Right Column: Barnabodha Explorer -->
+            <aside
+              id="barnabodha-explorer"
+              aria-label="Odia Barnabodha Alphabet and Script Explorer"
+              class="card barnabodha-panel"
+            >
+              <div class="barnabodha-body">
+                <div class="panel-header">
+                  <div>
+                    <h2 id="barnabodha-title" class="panel-title font-odia"></h2>
+                    <p id="barnabodha-subtitle" class="panel-subtitle font-odia"></p>
+                  </div>
+                  <label class="classical-toggle font-odia">
+                    <input type="checkbox" id="show-classical-checkbox" />
+                    <span id="show-classical-label"></span>
+                  </label>
+                </div>
+
+                <div role="tablist" aria-label="Barnabodha Script Categories" id="barnabodha-tabs" class="category-tabs"></div>
+
+                <div id="barnabodha-inspector" class="char-inspector"></div>
+
+                <div id="barnabodha-grid" class="char-grid"></div>
+              </div>
+
+              <div class="utility-keys-bar">
+                <div class="utility-keys-left">
+                  <button type="button" id="util-halant-btn" class="util-btn font-odia"></button>
+                  <button type="button" id="util-danda-btn" class="util-btn font-odia"></button>
+                  <button type="button" id="util-space-btn" class="util-btn font-odia"></button>
+                </div>
+                <div class="utility-keys-right">
+                  <button type="button" id="util-enter-btn" aria-label="Insert new line" class="util-btn">↵</button>
+                  <button type="button" id="util-backspace-btn" aria-label="Backspace character" class="util-btn util-danger">⌫</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Typing History -->
+          <section id="typing-history" aria-label="User Typing History" class="card section-card">
+            <div class="section-header-row">
+              <div>
+                <h2 id="history-title" class="panel-title font-odia"></h2>
+                <p id="history-subtitle" class="panel-subtitle font-odia"></p>
+              </div>
+              <button type="button" id="clear-history-btn" class="btn-outline-sm btn-danger font-odia"></button>
+            </div>
+            <div id="history-list" class="history-list"></div>
+          </section>
+
+          <!-- Starter Phrases & Saved Notes -->
+          <section id="phrases-and-snippets" aria-label="Odia Phrases and Saved Notes" class="split-2-grid">
+            <div class="card section-card">
+              <div class="section-header-block">
+                <h2 id="templates-title" class="panel-title font-odia"></h2>
+                <p id="templates-subtitle" class="panel-subtitle font-odia"></p>
+              </div>
+              <div id="starter-phrases-list" class="divider-list"></div>
+            </div>
+
+            <div class="card section-card">
+              <div class="section-header-row">
+                <div>
+                  <h2 id="saved-notes-title" class="panel-title font-odia"></h2>
+                  <p id="saved-notes-subtitle" class="panel-subtitle font-odia"></p>
+                </div>
+                <button type="button" id="save-draft-btn" class="btn-primary-sm font-odia" disabled></button>
+              </div>
+              <div id="saved-notes-list" class="divider-list notes-scroll"></div>
+            </div>
+          </section>
+
+          <!-- Powered By Odia Bhasa App & Creator Mission -->
+          <section id="odia-bhasa-powered" aria-label="Powered by Odia Bhasa App and Creator Mission" class="mission-grid">
+            <div class="card powered-card">
+              <div class="powered-info">
+                <img
+                  id="powered-app-icon"
+                  src="https://imsbg.github.io/odiabhasa/images/app.png"
+                  alt="ଓଡ଼ିଆ ଭାଷା ଆପ୍"
+                  referrerpolicy="no-referrer"
+                  class="app-icon-lg"
+                />
+                <div class="powered-text">
+                  <div id="powered-by-badge" class="badge-text font-odia"></div>
+                  <h2 id="odia-bhasa-app-name" class="powered-title font-odia"></h2>
+                  <p id="odia-bhasa-tagline" class="powered-tagline font-odia"></p>
+                </div>
+              </div>
+              <a
+                href="https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="play-store-btn"
+                class="btn-primary font-odia"
+              ></a>
+            </div>
+
+            <div class="card creator-card">
+              <h2 id="creator-mission-title" class="panel-title font-odia"></h2>
+              <p id="creator-mission-text" class="creator-body font-odia"></p>
+            </div>
+          </section>
+
+          <!-- Guide Summary Section -->
+          <section id="odia-typing-guide" aria-label="Odia Phonetic Typing Guide" class="card section-card">
+            <div class="section-header-row">
+              <h2 id="guide-section-title" class="panel-title font-odia"></h2>
+              <button type="button" id="open-keymap-from-guide-btn" class="btn-soft-orange font-odia"></button>
+            </div>
+            <div class="guide-grid">
+              <article>
+                <h3 id="guide-1-title" class="guide-item-title font-odia"></h3>
+                <p id="guide-1-body" class="guide-item-body font-odia"></p>
+              </article>
+              <article>
+                <h3 id="guide-2-title" class="guide-item-title font-odia"></h3>
+                <p id="guide-2-body" class="guide-item-body font-odia"></p>
+              </article>
+              <article>
+                <h3 id="guide-3-title" class="guide-item-title font-odia"></h3>
+                <p id="guide-3-body" class="guide-item-body font-odia"></p>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 2: DEDICATED TYPING CHART & JUKTAKHYARA KEYMAP PAGE -->
+        <div id="keymap-view" class="view-section hidden">
+          <div id="typing-keymap-page" class="keymap-page-stack">
+            <section aria-label="Odia Typing Chart Header" class="card section-card">
+              <div class="keymap-topbar">
+                <button type="button" id="keymap-back-btn" class="btn-outline font-odia"></button>
+                <div class="keymap-top-meta">
+                  <span id="keymap-count-meta" class="font-odia muted-meta"></span>
+                  <div role="group" aria-label="Keymap Language Switch" class="segmented-group">
+                    <button type="button" id="keymap-lang-or-btn" class="seg-btn font-odia"></button>
+                    <button type="button" id="keymap-lang-en-btn" class="seg-btn font-odia"></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="keymap-heading-block">
+                <h1 id="keymap-page-title" class="hero-title font-serif-display font-odia"></h1>
+                <p id="keymap-page-subtitle" class="hero-subtitle font-odia"></p>
+              </div>
+
+              <div class="keymap-filter-bar">
+                <div role="tablist" aria-label="Keymap Categories" id="keymap-category-tabs" class="category-tabs"></div>
+                <input type="search" id="keymap-search-input" class="search-input font-odia" />
+              </div>
+            </section>
+
+            <section id="keymap-quick-examples" aria-label="Quick Phonetic Typing Examples" class="card section-card">
+              <div class="section-header-row">
+                <h2 id="keymap-shortcuts-title" class="panel-title font-odia"></h2>
+                <p id="keymap-jukta-note" class="panel-subtitle font-odia"></p>
+              </div>
+              <div id="keymap-examples-grid" class="examples-grid"></div>
+            </section>
+
+            <div id="keymap-sections-container" class="keymap-sections-stack"></div>
+
+            <section id="keymap-kids-app-banner" aria-label="Odia Bhasa App for Kids" class="kids-banner-card">
+              <div class="powered-info">
+                <img
+                  id="kids-app-icon"
+                  src="https://imsbg.github.io/odiabhasa/images/app.png"
+                  alt="ଓଡ଼ିଆ ଭାଷା ଆପ୍"
+                  referrerpolicy="no-referrer"
+                  class="app-icon-lg"
+                />
+                <div class="powered-text">
+                  <div id="kids-badge-text" class="badge-text font-odia"></div>
+                  <h2 id="kids-headline" class="kids-title font-serif-display font-odia"></h2>
+                  <p id="kids-subtext" class="creator-body font-odia"></p>
+                </div>
+              </div>
+              <a
+                href="https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="kids-play-btn"
+                class="btn-primary font-odia"
+              ></a>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-copy font-odia">
+            <p><strong class="brand-o">ଓ</strong> <span id="footer-left-text"></span></p>
+            <p id="footer-right-text"></p>
+          </div>
+          <button type="button" id="share-website-btn" class="btn-outline font-odia"></button>
+        </div>
+      </footer>
+
+      <!-- Sticky App Download Footer -->
+      <div id="sticky-app-download-footer" role="region" aria-label="ଓଡ଼ିଆ ଭାଷା ଆପ୍ ଡାଉନଲୋଡ୍" class="sticky-footer">
+        <div class="container sticky-footer-inner">
+          <div class="sticky-app-info">
+            <img
+              id="sticky-app-icon"
+              src="https://imsbg.github.io/odiabhasa/images/app.png"
+              alt="ଓଡ଼ିଆ ଭାଷା ଆପ୍"
+              referrerpolicy="no-referrer"
+              class="app-icon-sm"
+            />
+            <div class="sticky-app-text">
+              <p id="sticky-app-name" class="sticky-title font-odia"></p>
+              <p id="sticky-app-tagline" class="sticky-sub font-odia"></p>
+            </div>
+          </div>
+          <a
+            href="https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="sticky-download-btn"
+            class="btn-primary-sm font-odia"
+          ></a>
+        </div>
+      </div>
+    </div>
+
+    <script defer src="./js/odiaData.js"></script>
+    <script defer src="./js/odiaEngine.js"></script>
+    <script defer src="./js/app.js"></script>
+  </body>
+</html>
