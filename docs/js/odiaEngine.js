@@ -323,7 +323,7 @@ const ODIA_DICTIONARY = {
   ruha: ['ରୁହ', 'ରୁହନ୍ତୁ', 'ଲୁହ'],
   han: ['ହଁ', 'ହାନ'],
   ha: ['ହଁ', 'ହା'],
-  na: ['ନା', 'ନ', 'ନାହିଁ'],
+  na: ['ନା', 'ନ', 'ଣ', 'ଣା', 'ନାହିଁ'],
   nahi: ['ନାହିଁ', 'ନାହି'],
   nahin: ['ନାହିଁ', 'ନାହି'],
   aji: ['ଆଜି', 'ଆଜିର', 'ଆଜିଠାରୁ'],
@@ -468,6 +468,64 @@ const ODIA_DICTIONARY = {
   purnna: ['ପୂର୍ଣ୍ଣ', 'ପୂର୍ଣ୍ଣମୀ'],
   rnna: ['ର୍ଣ୍ଣ', 'ର୍ନ୍ନ'],
   rna: ['ର୍ଣ୍ଣ', 'ର୍ଣ', 'ର୍ନ'],
+  n: ['ନ', 'ନ୍', 'ଣ', 'ଣ୍', 'ଂ'],
+  nn: ['ନ୍ନ', 'ଣ୍ଣ', 'ନ୍ନ୍', 'ଣ୍ଣ୍'],
+  nna: ['ଣ୍ଣ', 'ନ୍ନ', 'ଣ୍ଣା', 'ନ୍ନା'],
+  sadharana: ['ସାଧାରଣ', 'ସଧାରଣ', 'ସାଧାରଣା', 'ସଧରନ', 'ସାଧାରଣତଃ'],
+  sadharan: ['ସାଧାରଣ', 'ସଧାରଣ', 'ସାଧାରଣା', 'ସାଧାରଣତଃ'],
+  saadharana: ['ସାଧାରଣ', 'ସାଧାରଣା', 'ସାଧାରଣତଃ'],
+  saadharan: ['ସାଧାରଣ', 'ସାଧାରଣା'],
+  karana: ['କାରଣ', 'କରଣ', 'କରନ', 'କାରଣା'],
+  karan: ['କାରଣ', 'କରଣ', 'କରନ୍'],
+  marana: ['ମରଣ', 'ମାରଣ', 'ମରନ'],
+  dharana: ['ଧାରଣା', 'ଧରଣ', 'ଧରନ'],
+  barana: ['ବାରଣ', 'ବରଣ', 'ବରନ'],
+  charana: ['ଚରଣ', 'ଚାରଣ'],
+  prana: ['ପ୍ରାଣ', 'ପ୍ରଣ', 'ପ୍ରାଣୀ'],
+  pramana: ['ପ୍ରମାଣ', 'ପ୍ରମାଣିକ'],
+  parinama: ['ପରିଣାମ', 'ପରିଣତି'],
+  parinam: ['ପରିଣାମ', 'ପରିଣମ୍'],
+  ramayana: ['ରାମାୟଣ'],
+  narayana: ['ନାରାୟଣ'],
+  purana: ['ପୁରାଣ', 'ପୁରୁଣା'],
+  gana: ['ଗଣ', 'ଗଣନା', 'ଗାଁ'],
+  guna: ['ଗୁଣ', 'ଗୁଣୀ', 'ଗୁଣା'],
+  gun: ['ଗୁଣ', 'ଗୁଣ୍'],
+  kshana: ['କ୍ଷଣ', 'କ୍ଷଣିକ'],
+  truna: ['ତୃଣ'],
+  shrabana: ['ଶ୍ରାବଣ'],
+  bhramana: ['ଭ୍ରମଣ'],
+  bishnu: ['ବିଷ୍ଣୁ'],
+  ganesha: ['ଗଣେଶ'],
+  kanika: ['କଣିକା'],
+  kalyana: ['କଲ୍ୟାଣ'],
+  punya: ['ପୁଣ୍ୟ'],
+  puny: ['ପୁଣ୍ୟ'],
+  swarna: ['ସ୍ୱର୍ଣ୍ଣ'],
+  karna: ['କର୍ଣ୍ଣ'],
+  parna: ['ପର୍ଣ୍ଣ'],
+  arnna: ['ଅର୍ଣ୍ଣ'],
+  sanskarana: ['ସଂସ୍କରଣ', 'ସଂସ୍କାରଣ', 'ସଂସ୍କାର', 'ସଂସ୍କରଣରେ', 'ସଂସ୍କରଣର', 'ସନ୍ସ୍କରଣ', 'ସଂସ୍କରନ', 'ସଂସ୍କାରଣର', 'ସଂସ୍କାରନ', 'ସନ୍ସ୍କାରଣ'],
+  sanskaran: ['ସଂସ୍କରଣ', 'ସଂସ୍କାରଣ', 'ସଂସ୍କାର', 'ସନ୍ସ୍କରଣ', 'ସଂସ୍କରନ୍', 'ସଂସ୍କାରନ୍'],
+  samskarana: ['ସଂସ୍କରଣ', 'ସଂସ୍କାରଣ', 'ସଂସ୍କାର', 'ସମ୍ସ୍କରଣ', 'ସଂସ୍କରଣରେ'],
+  samskaran: ['ସଂସ୍କରଣ', 'ସଂସ୍କାରଣ', 'ସଂସ୍କାର', 'ସମ୍ସ୍କରଣ'],
+  sanskara: ['ସଂସ୍କାର', 'ସଂସ୍କରଣ', 'ସଂସ୍କାରଣ', 'ସଂସ୍କାରୀ', 'ସଂସ୍କାରକ', 'ସଂସ୍କର'],
+  sanskar: ['ସଂସ୍କାର', 'ସଂସ୍କରଣ', 'ସଂସ୍କାରଣ', 'ସଂସ୍କାରୀ', 'ସଂସ୍କର'],
+  samskara: ['ସଂସ୍କାର', 'ସଂସ୍କରଣ', 'ସଂସ୍କାରୀ', 'ସଂସ୍କାରଣ'],
+  sanskruta: ['ସଂସ୍କୃତ', 'ସଂସ୍କୃତି', 'ସଂସ୍କୃତରେ', 'ସଂସ୍କୃତର'],
+  sanskrut: ['ସଂସ୍କୃତ', 'ସଂସ୍କୃତି'],
+  sanshodhana: ['ସଂଶୋଧନ', 'ସଂଶୋଧିତ', 'ସଂଶୋଧନରେ', 'ସଂଶୋଧନର'],
+  sanrakshana: ['ସଂରକ୍ଷଣ', 'ସଂରକ୍ଷିତ', 'ସଂରକ୍ଷଣରେ', 'ସଂରକ୍ଷଣର'],
+  samrakshana: ['ସଂରକ୍ଷଣ', 'ସଂରକ୍ଷିତ', 'ସଂରକ୍ଷଣରେ'],
+  sankalana: ['ସଂକଳନ', 'ସଙ୍କଳନ', 'ସଂକଳନରେ', 'ସଂକାଳନ'],
+  sanchalana: ['ସଞ୍ଚାଳନ', 'ସଂଚାଳନ', 'ସଞ୍ଚାଳକ', 'ସଞ୍ଚାଳନରେ'],
+  sangathana: ['ସଂଗଠନ', 'ସଙ୍ଗଠନ', 'ସଂଗଠନରେ', 'ସଂଗଠିତ'],
+  sanyojana: ['ସଂଯୋଜନ', 'ସଂଯୋଜନା', 'ସଂଯୋଜକ', 'ସଂଯୋଜିତ'],
+  sankhya: ['ସଂଖ୍ୟା', 'ସଂଖ୍ୟାରେ', 'ସଂଖ୍ୟାର', 'ସଂଖ୍ୟକ'],
+  prashansa: ['ପ୍ରଶଂସା', 'ପ୍ରଶଂସିତ', 'ପ୍ରଶଂସନୀୟ'],
+  prasansa: ['ପ୍ରଶଂସା', 'ପ୍ରଶଂସିତ', 'ପ୍ରଶଂସନୀୟ'],
+  sansada: ['ସଂସଦ', 'ସଂସଦରେ', 'ସଂସଦୀୟ'],
+  sanstha: ['ସଂସ୍ଥା', 'ସଂସ୍ଥାନ', 'ସଂସ୍ଥାପକ', 'ସଂସ୍ଥାରେ'],
 };
 
 const VOWEL_TOKENS = [
@@ -713,6 +771,8 @@ function tokenizePhoneticWord(input) {
 
 function assembleOdiaWord(segments, options = {}) {
   const dropTrailingHalant = options.dropTrailingHalant ?? true;
+  const altConsonants = options.altConsonants || {};
+  const altVowels = options.altVowels || {};
   let result = '';
   let prevWasConsonant = false;
 
@@ -727,7 +787,9 @@ function assembleOdiaWord(segments, options = {}) {
 
     if (seg.type === 'consonant') {
       let chosen = seg.primary;
-      if (options.useAltConsonantAt === idx && seg.alternates.length > 0) {
+      if (altConsonants[idx] !== undefined && seg.alternates[altConsonants[idx]]) {
+        chosen = seg.alternates[altConsonants[idx]].text;
+      } else if (options.useAltConsonantAt === idx && seg.alternates.length > 0) {
         const altIdx = options.altConsonantIdx ?? 0;
         if (seg.alternates[altIdx]) {
           chosen = seg.alternates[altIdx].text;
@@ -745,7 +807,11 @@ function assembleOdiaWord(segments, options = {}) {
         result += chosen;
       }
 
-      prevWasConsonant = !chosen.endsWith('ୀ') && !chosen.endsWith('ା');
+      prevWasConsonant =
+        !chosen.endsWith('ୀ') &&
+        !chosen.endsWith('ା') &&
+        chosen !== 'ଂ' &&
+        chosen !== 'ଃ';
       continue;
     }
 
@@ -753,7 +819,10 @@ function assembleOdiaWord(segments, options = {}) {
       let indep = seg.primary;
       let matra = seg.matra ?? '';
 
-      if (options.useAltVowelAt === idx && seg.alternates.length > 0) {
+      if (altVowels[idx] && seg.alternates.length > 0) {
+        indep = seg.alternates[0].text;
+        matra = seg.alternates[0].matra ?? '';
+      } else if (options.useAltVowelAt === idx && seg.alternates.length > 0) {
         indep = seg.alternates[0].text;
         matra = seg.alternates[0].matra ?? '';
       } else if (
@@ -785,6 +854,10 @@ function transliterateAlgorithmic(word) {
   const trimmed = String(word || '').trim();
   if (!trimmed) return [];
 
+  if (trimmed === '.') {
+    return ['।', '.'];
+  }
+
   if (/^\d+$/.test(trimmed)) {
     const odiaNum = trimmed
       .split('')
@@ -802,7 +875,6 @@ function transliterateAlgorithmic(word) {
   if (primary) candidates.add(primary);
 
   // Immediately offer halant (virama) form for single consonants (e.g. k -> କ, କ୍)
-  // or consonant-ending words (e.g. thik -> ଥିକ, ଥିକ୍, ଠିକ, ଠିକ୍)
   if (endsWithConsonant && segments.length === 1) {
     const withHalant = assembleOdiaWord(segments, { dropTrailingHalant: false });
     if (withHalant) candidates.add(withHalant);
@@ -812,6 +884,165 @@ function transliterateAlgorithmic(word) {
     segments.length >= 2 &&
     segments[segments.length - 1].roman === 'a' &&
     segments[segments.length - 2].type === 'consonant';
+
+  const anusvaraMap = {};
+  let hasAnusvaraVariant = false;
+  for (let i = 0; i < segments.length; i++) {
+    const seg = segments[i];
+    if (seg.type !== 'consonant' || seg.alternates.length === 0) continue;
+
+    if (
+      (seg.roman === 'n' || seg.roman === 'm') &&
+      i + 1 < segments.length &&
+      segments[i + 1].type === 'consonant'
+    ) {
+      const aIdx = seg.alternates.findIndex((alt) => alt.text === 'ଂ');
+      if (aIdx !== -1) {
+        anusvaraMap[i] = aIdx;
+        hasAnusvaraVariant = true;
+      }
+    } else if (
+      ['nk', 'ng', 'nch', 'nj', 'mp', 'mb', 'nkh', 'ngh', 'nchh', 'njh', 'mph', 'mbh'].includes(
+        seg.roman
+      )
+    ) {
+      const aIdx = seg.alternates.findIndex((alt) => alt.text.startsWith('ଂ'));
+      if (aIdx !== -1) {
+        anusvaraMap[i] = aIdx;
+        hasAnusvaraVariant = true;
+      }
+    }
+  }
+
+  // Prioritize retroflex ଣ / ଣ୍ଣ possibilities when 'n' or 'nn' appears (skipping anusvara indices)
+  const nConsonantMap = {};
+  let hasNVariant = false;
+  for (let i = 0; i < segments.length; i++) {
+    if (
+      anusvaraMap[i] === undefined &&
+      segments[i].type === 'consonant' &&
+      (segments[i].roman === 'n' || segments[i].roman === 'nn') &&
+      segments[i].alternates.length > 0
+    ) {
+      nConsonantMap[i] = 0;
+      hasNVariant = true;
+    }
+  }
+
+  const shortAIndices = [];
+  for (let i = 1; i < segments.length; i++) {
+    if (
+      segments[i].type === 'vowel' &&
+      segments[i].roman === 'a' &&
+      segments[i - 1].type === 'consonant' &&
+      i < segments.length - 1
+    ) {
+      shortAIndices.push(i);
+    }
+  }
+
+  const addShortAVariantsForMap = (cMap) => {
+    if (shortAIndices.length === 0) return;
+
+    if (shortAIndices.length >= 2 && hasAnusvaraVariant) {
+      const secondAa = assembleOdiaWord(segments, {
+        altConsonants: cMap,
+        altVowels: { [shortAIndices[1]]: true },
+      });
+      if (secondAa) candidates.add(secondAa);
+    }
+
+    if (shortAIndices.length >= 2) {
+      const allButLastAaMap = {};
+      for (const aIdx of shortAIndices.slice(0, -1)) allButLastAaMap[aIdx] = true;
+      const allButLastAa = assembleOdiaWord(segments, {
+        altConsonants: cMap,
+        altVowels: allButLastAaMap,
+      });
+      if (allButLastAa) candidates.add(allButLastAa);
+    }
+
+    const firstAa = assembleOdiaWord(segments, {
+      altConsonants: cMap,
+      altVowels: { [shortAIndices[0]]: true },
+    });
+    if (firstAa) candidates.add(firstAa);
+
+    if (shortAIndices.length > 2) {
+      const secondAa = assembleOdiaWord(segments, {
+        altConsonants: cMap,
+        altVowels: { [shortAIndices[1]]: true },
+      });
+      if (secondAa) candidates.add(secondAa);
+    }
+
+    if (shortAIndices.length > 1) {
+      const lastAaIdx = shortAIndices[shortAIndices.length - 1];
+      const lastAa = assembleOdiaWord(segments, {
+        altConsonants: cMap,
+        altVowels: { [lastAaIdx]: true },
+      });
+      if (lastAa) candidates.add(lastAa);
+    }
+
+    const allAaMap = {};
+    for (const aIdx of shortAIndices) allAaMap[aIdx] = true;
+    const allAa = assembleOdiaWord(segments, {
+      altConsonants: cMap,
+      altVowels: allAaMap,
+    });
+    if (allAa) candidates.add(allAa);
+  };
+
+  if (hasAnusvaraVariant && hasNVariant) {
+    const combinedAnusvaraAndN = Object.assign({}, nConsonantMap, anusvaraMap);
+    const combinedBase = assembleOdiaWord(segments, { altConsonants: combinedAnusvaraAndN });
+    if (combinedBase) candidates.add(combinedBase);
+    addShortAVariantsForMap(combinedAnusvaraAndN);
+    if (endsWithAaAfterConsonant) {
+      const combinedLongA = assembleOdiaWord(segments, {
+        altConsonants: combinedAnusvaraAndN,
+        trailingLongA: true,
+      });
+      if (combinedLongA) candidates.add(combinedLongA);
+    }
+  }
+
+  if (hasAnusvaraVariant) {
+    const anusvaraBase = assembleOdiaWord(segments, { altConsonants: anusvaraMap });
+    if (anusvaraBase) candidates.add(anusvaraBase);
+    addShortAVariantsForMap(anusvaraMap);
+    if (endsWithAaAfterConsonant) {
+      const anusvaraLongA = assembleOdiaWord(segments, {
+        altConsonants: anusvaraMap,
+        trailingLongA: true,
+      });
+      if (anusvaraLongA) candidates.add(anusvaraLongA);
+    }
+  }
+
+  if (hasNVariant) {
+    const nBase = assembleOdiaWord(segments, { altConsonants: nConsonantMap });
+    if (nBase) candidates.add(nBase);
+
+    if (endsWithConsonant && segments.length === 1) {
+      const nHalant = assembleOdiaWord(segments, {
+        altConsonants: nConsonantMap,
+        dropTrailingHalant: false,
+      });
+      if (nHalant) candidates.add(nHalant);
+    }
+
+    addShortAVariantsForMap(nConsonantMap);
+
+    if (endsWithAaAfterConsonant) {
+      const nLongA = assembleOdiaWord(segments, {
+        altConsonants: nConsonantMap,
+        trailingLongA: true,
+      });
+      if (nLongA) candidates.add(nLongA);
+    }
+  }
 
   // If word ends in 'a' after a consonant, also suggest trailing 'ା' form prominently
   if (endsWithAaAfterConsonant) {
@@ -878,13 +1109,21 @@ function transliterateAlgorithmic(word) {
     candidates.add(`${primary}ର`);
   }
 
-  return Array.from(candidates).slice(0, 6);
+  return Array.from(candidates).slice(0, 16);
 }
 
-function getLocalOdiaSuggestions(word, maxResults = 5) {
+function getLocalOdiaSuggestions(word, maxResults = 12) {
   const clean = String(word || '').trim().toLowerCase();
   if (!clean) {
     return { word, suggestions: [], source: 'default-js' };
+  }
+
+  if (clean === '.') {
+    return {
+      word,
+      suggestions: ['।', '.'].slice(0, maxResults),
+      source: 'default-js',
+    };
   }
 
   const results = [];
@@ -947,11 +1186,11 @@ const apiCache = new Map();
  * - 'hybrid': remote API prioritized with local JS fallback if API fails
  * - 'both': combines instant local JS + remote API suggestions (default)
  */
-async function fetchOdiaSuggestionsByMode(word, engineMode = "both", externalSignal) {
+async function fetchOdiaSuggestionsByMode(word, engineMode = "both", externalSignal, maxResults = 10) {
   const clean = String(word || "").trim().toLowerCase();
-  const localResult = getLocalOdiaSuggestions(word, 5);
+  const localResult = getLocalOdiaSuggestions(word, maxResults);
 
-  if (!clean || engineMode === "default") {
+  if (!clean || clean === "." || engineMode === "default") {
     return Object.assign({}, localResult, { source: "default-js" });
   }
 
@@ -962,17 +1201,17 @@ async function fetchOdiaSuggestionsByMode(word, engineMode = "both", externalSig
     if (engineMode === "hybrid") {
       return {
         word: word,
-        suggestions: Array.from(new Set([...remoteList, ...localResult.suggestions])).slice(0, 5),
+        suggestions: Array.from(new Set([...remoteList, ...localResult.suggestions])).slice(0, maxResults),
         source: "hybrid-api",
       };
     }
     const hasExactDict = Boolean(ODIA_DICTIONARY[clean] || ODIA_DICTIONARY[clean + "a"]);
     const combined = hasExactDict
-      ? Array.from(new Set([...localResult.suggestions.slice(0, 2), ...remoteList, ...localResult.suggestions]))
+      ? Array.from(new Set([...localResult.suggestions.slice(0, 3), ...remoteList, ...localResult.suggestions]))
       : Array.from(new Set([...remoteList, ...localResult.suggestions]));
     return {
       word: word,
-      suggestions: combined.slice(0, 5),
+      suggestions: combined.slice(0, maxResults),
       source: "both-merged",
     };
   };
@@ -1010,6 +1249,18 @@ async function fetchOdiaSuggestionsByMode(word, engineMode = "both", externalSig
 
 function extractActiveRomanWord(text, cursorPosition) {
   if (!text || cursorPosition <= 0 || cursorPosition > text.length) {
+    return null;
+  }
+
+  if (text[cursorPosition - 1] === '.') {
+    const prevChar = cursorPosition >= 2 ? text[cursorPosition - 2] : '';
+    if (!prevChar || !/[a-zA-Z0-9.]/.test(prevChar)) {
+      return {
+        word: '.',
+        startIndex: cursorPosition - 1,
+        endIndex: cursorPosition,
+      };
+    }
     return null;
   }
 

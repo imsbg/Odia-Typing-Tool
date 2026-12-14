@@ -27,7 +27,9 @@
     { key: 'aangya', odia: 'ଆଜ୍ଞା', word: 'ଆଜ୍ଞା' },
     { key: 'ebn', odia: 'ଏବଂ', word: 'ଓଡ଼ିଆ ଏବଂ ଉତ୍କଳ' },
     { key: 'thik', odia: 'ଠିକ · ଥିକ · ଠିକ୍', word: 'ଠିକ୍ କଥା' },
-    { key: '.', odia: '।', word: 'ପୂର୍ଣ୍ଣଚ୍ଛେଦ' },
+    { key: 'sadharana', odia: 'ସାଧାରଣ · ସଧାରଣ', word: 'ସାଧାରଣ ଜ୍ଞାନ' },
+    { key: 'sanskarana', odia: 'ସଂସ୍କରଣ · ସଂସ୍କାରଣ', word: 'ନୂଆ ସଂସ୍କରଣ' },
+    { key: '.', odia: '। · .', word: 'ପୂର୍ଣ୍ଣଚ୍ଛେଦ' },
   ];
 
   var CATEGORY_KEYS = [
@@ -104,7 +106,12 @@
       var m = loadStorage(STORAGE_ENGINE_KEY, 'both');
       return m === 'default' || m === 'hybrid' || m === 'both' ? m : 'both';
     })(),
-    activePage: window.location.hash === '#typing-chart' ? 'keymap' : 'studio',
+    activePage:
+      window.location.hash === '#typing-chart'
+        ? 'keymap'
+        : window.location.hash === '#api'
+        ? 'api'
+        : 'studio',
     text: loadStorage(STORAGE_TEXT_KEY, ''),
     cursorPos: 0,
     typingMode: 'odia',
@@ -123,6 +130,10 @@
     selectedCharObj: BARNABODHA_DATA.swarabarna[0],
     keymapCategory: 'all',
     keymapSearch: '',
+    apiTestWord: 'namaskara',
+    apiCodeTab: 'js',
+    apiResponse: null,
+    apiCopiedId: null,
     typingHistory: (function () {
       try {
         var raw = localStorage.getItem(STORAGE_HISTORY_KEY);
@@ -246,7 +257,7 @@
     }
 
     state.activeMatch = match;
-    var localRes = getLocalOdiaSuggestions(match.word, 5);
+    var localRes = getLocalOdiaSuggestions(match.word, 10);
     state.suggestions = localRes.suggestions;
     state.selectedIndex = 0;
     renderSuggestionDock();
@@ -257,7 +268,7 @@
     var controller = new AbortController();
     fetchAbortController = controller;
     fetchDebounceTimer = setTimeout(function () {
-      fetchOdiaSuggestionsByMode(currentWord, state.engineMode, controller.signal).then(
+      fetchOdiaSuggestionsByMode(currentWord, state.engineMode, controller.signal, 10).then(
         function (modeRes) {
           if (
             !controller.signal.aborted &&
@@ -279,15 +290,23 @@
     if (!state.activeMatch || !state.suggestions[index]) return false;
     var chosen = state.suggestions[index];
     var suffix = typeof trailingChar === 'string' ? trailingChar : ' ';
+    if (chosen === '.' && suffix === ' ') {
+      suffix = '';
+    }
     pushUndo(state.text, state.cursorPos);
     var res = applySuggestionToText(state.text, state.activeMatch, chosen, suffix);
+    if (chosen === '.' && suffix === '') {
+      state.dismissedMatchKey = state.activeMatch.startIndex + ':.';
+    }
     state.text = res.newText;
     state.cursorPos = res.newCursorPos;
     state.activeMatch = null;
     state.suggestions = [];
     state.selectedIndex = 0;
     saveStorage(STORAGE_TEXT_KEY, state.text);
-    logWrittenHistory(chosen);
+    if (chosen !== '.') {
+      logWrittenHistory(chosen);
+    }
     syncEditorUI();
     renderHistoryAndNotes();
     focusEditorAt(res.newCursorPos);
@@ -341,6 +360,8 @@
     var targetHash =
       page === 'keymap'
         ? '#typing-chart'
+        : page === 'api'
+        ? '#api'
         : sectionId
         ? '#' + sectionId
         : '#studio-workspace';
@@ -353,7 +374,7 @@
     }
     renderPageVisibility();
     requestAnimationFrame(function () {
-      if (page === 'keymap' || !sectionId) {
+      if (page === 'keymap' || page === 'api' || !sectionId) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         var el = $(sectionId);
@@ -365,25 +386,37 @@
   function renderPageVisibility() {
     var studioView = $('studio-view');
     var keymapView = $('keymap-view');
+    var apiView = $('api-view');
     var navStudio = $('nav-studio');
     var navKeymap = $('nav-keymap');
+    var navApi = $('nav-api');
     var mobStudio = $('mobile-tab-studio');
     var mobKeymap = $('mobile-tab-keymap');
+    var mobApi = $('mobile-tab-api');
+
+    studioView.classList.add('hidden');
+    keymapView.classList.add('hidden');
+    if (apiView) apiView.classList.add('hidden');
+    navStudio.classList.remove('active');
+    navKeymap.classList.remove('active');
+    if (navApi) navApi.classList.remove('active');
+    mobStudio.classList.remove('active');
+    mobKeymap.classList.remove('active');
+    if (mobApi) mobApi.classList.remove('active');
 
     if (state.activePage === 'keymap') {
-      studioView.classList.add('hidden');
       keymapView.classList.remove('hidden');
-      navStudio.classList.remove('active');
       navKeymap.classList.add('active');
-      mobStudio.classList.remove('active');
       mobKeymap.classList.add('active');
       renderKeymapPage();
+    } else if (state.activePage === 'api' && apiView) {
+      apiView.classList.remove('hidden');
+      if (navApi) navApi.classList.add('active');
+      if (mobApi) mobApi.classList.add('active');
+      renderApiPage();
     } else {
-      keymapView.classList.add('hidden');
       studioView.classList.remove('hidden');
-      navKeymap.classList.remove('active');
       navStudio.classList.add('active');
-      mobKeymap.classList.remove('active');
       mobStudio.classList.add('active');
     }
   }
@@ -425,7 +458,7 @@
 
       btn.addEventListener('click', function () {
         if (hasActive) {
-          acceptSuggestion(index, ' ');
+          acceptSuggestion(index, label === '.' ? '' : ' ');
         } else {
           insertAtCursor(label, true);
         }
@@ -1062,17 +1095,208 @@
       t.charsLabel;
   }
 
+  var API_SAMPLE_WORDS = ['namaskara', 'sadharana', 'sanskarana', 'karichhi', 'khya', 'sampurna', '.'];
+  var API_CODE_EXAMPLES = [
+    {
+      id: 'js',
+      label: 'JavaScript (fetch)',
+      code:
+        "const word = 'namaskara';\n" +
+        'const res = await fetch(`https://odiabhasa.cv/api/v1/${encodeURIComponent(word)}`);\n' +
+        'const data = await res.json();\n\n' +
+        'console.log(data.output);      // "ନମସ୍କାର"\n' +
+        'console.log(data.suggestions); // ["ନମସ୍କାର", "ନାମସ୍କାର", "ନାମସଙ୍କର", "ନମସ୍କାରରେ"]',
+    },
+    {
+      id: 'html',
+      label: 'HTML + JS Box',
+      code:
+        '<input id="odia-input" placeholder="Type sadharana..." />\n' +
+        '<div id="odia-output"></div>\n' +
+        '<script>\n' +
+        "  const input = document.getElementById('odia-input');\n" +
+        "  const out = document.getElementById('odia-output');\n" +
+        "  input.addEventListener('input', async () => {\n" +
+        '    const word = input.value.trim();\n' +
+        "    if (!word) { out.textContent = ''; return; }\n" +
+        "    const url = word === '.'\n" +
+        "      ? 'https://odiabhasa.cv/api/v1?word=.'\n" +
+        "      : 'https://odiabhasa.cv/api/v1/' + encodeURIComponent(word);\n" +
+        '    const res = await fetch(url);\n' +
+        '    const data = await res.json();\n' +
+        "    out.textContent = (data.suggestions || []).join(' · ');\n" +
+        '  });\n' +
+        '</script>',
+    },
+    {
+      id: 'curl',
+      label: 'cURL',
+      code:
+        'curl -s "https://odiabhasa.cv/api/v1/namaskara"\n' +
+        'curl -s "https://odiabhasa.cv/api/v1/sadharana?limit=5"\n' +
+        'curl -s "https://odiabhasa.cv/data.json"',
+    },
+    {
+      id: 'python',
+      label: 'Python',
+      code:
+        'import requests\n\n' +
+        'res = requests.get("https://odiabhasa.cv/api/v1/namaskara", timeout=5)\n' +
+        'data = res.json()\n' +
+        'print(data["output"])       # ନମସ୍କାର\n' +
+        'print(data["suggestions"])  # [\'ନମସ୍କାର\', \'ନାମସ୍କାର\', ...]',
+    },
+  ];
+
+  function buildApiEndpointPath(word) {
+    var clean = String(word || '').trim() || 'namaskara';
+    if (clean === '.' || clean.includes('/')) {
+      return '/api/v1?word=' + encodeURIComponent(clean);
+    }
+    return '/api/v1/' + encodeURIComponent(clean);
+  }
+
+  function runApiTest(rawWord) {
+    var clean = String(rawWord || '').trim() || 'namaskara';
+    state.apiTestWord = clean;
+    var local = getLocalOdiaSuggestions(clean, 10);
+    var localPayload = {
+      input: clean,
+      output: local.suggestions[0] || '',
+      suggestions: local.suggestions,
+      source: local.source,
+      poweredBy: 'Odia Bhasa App',
+      appUrl: 'https://imsbg.github.io/odiabhasa/',
+    };
+    state.apiResponse = localPayload;
+    renderApiPage();
+
+    if (typeof fetch === 'function') {
+      fetch(buildApiEndpointPath(clean))
+        .then(function (res) {
+          var ctype = res.headers.get('content-type') || '';
+          if (res.ok && ctype.includes('application/json')) {
+            return res.json();
+          }
+          return null;
+        })
+        .then(function (json) {
+          if (json && Array.isArray(json.suggestions)) {
+            state.apiResponse = json;
+            renderApiPage();
+          }
+        })
+        .catch(function () {});
+    }
+  }
+
+  function renderApiPage() {
+    var apiView = $('api-view');
+    if (!apiView) return;
+    var t = getStrings();
+    $('api-back-btn').textContent = '← ' + t.backToStudioBtn;
+    $('api-lang-or-btn').textContent = t.langOdiaBtn;
+    $('api-lang-en-btn').textContent = t.langEnglishBtn;
+    $('api-lang-or-btn').className =
+      'seg-btn font-odia' + (state.uiLang === 'or' ? ' active-white' : '');
+    $('api-lang-en-btn').className =
+      'seg-btn font-odia' + (state.uiLang === 'en' ? ' active-white' : '');
+
+    $('api-page-title').textContent = t.apiPageTitle;
+    $('api-page-subtitle').textContent = t.apiPageSubtitle;
+    $('api-tester-title').textContent = t.apiTesterTitle;
+    $('api-test-submit').textContent = t.apiTesterBtn;
+    $('api-endpoints-title').textContent = t.apiEndpointsTitle;
+    $('api-dataset-title').textContent = t.apiDatasetTitle;
+    $('api-dataset-desc').textContent = t.apiDatasetDesc;
+    $('api-dataset-link').textContent = t.apiDatasetDownloadBtn + ' ↗';
+    $('api-examples-title').textContent = t.apiExamplesTitle;
+    $('api-powered-tagline').textContent = t.odiaBhasaTagline;
+    $('api-visit-website-btn').textContent = t.apiVisitWebsiteBtn + ' ↗';
+
+    var testInput = $('api-test-input');
+    if (testInput && testInput.value !== state.apiTestWord) {
+      testInput.value = state.apiTestWord;
+    }
+
+    if (!state.apiResponse) {
+      var initLocal = getLocalOdiaSuggestions(state.apiTestWord || 'namaskara', 5);
+      state.apiResponse = {
+        input: state.apiTestWord || 'namaskara',
+        output: initLocal.suggestions[0] || '',
+        suggestions: initLocal.suggestions,
+        source: initLocal.source,
+        poweredBy: 'Odia Bhasa App',
+        appUrl: 'https://imsbg.github.io/odiabhasa/',
+      };
+    }
+
+    $('api-request-url').textContent =
+      'GET https://odiabhasa.cv' + buildApiEndpointPath(state.apiTestWord);
+    $('api-json-preview').textContent = JSON.stringify(state.apiResponse, null, 2);
+    $('api-copy-json-btn').textContent =
+      state.apiCopiedId === 'json-out' ? t.copiedBtn : t.shortCopyBtn;
+
+    var samplesWrap = $('api-sample-chips');
+    samplesWrap.innerHTML = '';
+    API_SAMPLE_WORDS.forEach(function (sample) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className =
+        'api-sample-chip font-mono-tabular' +
+        (state.apiTestWord === sample ? ' active' : '');
+      btn.textContent = sample;
+      btn.addEventListener('click', function () {
+        runApiTest(sample);
+      });
+      samplesWrap.appendChild(btn);
+    });
+
+    var codeTabs = $('api-code-tabs');
+    codeTabs.innerHTML = '';
+    API_CODE_EXAMPLES.forEach(function (ex) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('role', 'tab');
+      var isAct = state.apiCodeTab === ex.id;
+      btn.setAttribute('aria-selected', String(isAct));
+      btn.className = 'cat-tab' + (isAct ? ' active' : '');
+      btn.textContent = ex.label;
+      btn.addEventListener('click', function () {
+        state.apiCodeTab = ex.id;
+        renderApiPage();
+      });
+      codeTabs.appendChild(btn);
+    });
+
+    var activeEx =
+      API_CODE_EXAMPLES.find(function (ex) {
+        return ex.id === state.apiCodeTab;
+      }) || API_CODE_EXAMPLES[0];
+    $('api-code-preview').textContent = activeEx.code;
+    $('api-copy-code-btn').textContent =
+      state.apiCopiedId === 'code-' + activeEx.id ? t.copiedBtn : t.shortCopyBtn;
+  }
+
   function renderAllText() {
     var t = getStrings();
     $('brand-short').textContent = t.brandShort;
     $('brand-full').textContent = t.brandName;
     $('nav-studio').textContent = t.navEditor;
     $('nav-keymap').textContent = t.navKeymap;
+    if ($('nav-api')) $('nav-api').textContent = t.navApi;
     $('nav-barnabodha').textContent = t.navBarnabodha;
     $('nav-history').textContent = t.navHistory;
     $('nav-templates').textContent = t.navTemplates;
     $('mobile-tab-studio').textContent = t.navEditor;
     $('mobile-tab-keymap').textContent = t.navKeymap;
+    if ($('mobile-tab-api')) $('mobile-tab-api').textContent = t.navApi;
+
+    var ghBtn = $('desktop-github-link');
+    if (ghBtn) {
+      ghBtn.setAttribute('aria-label', t.githubAriaLabel);
+      ghBtn.setAttribute('title', t.githubAriaLabel);
+    }
 
     $('top-download-label').textContent = t.topAppDownloadBtn;
     $('theme-icon-wrap').textContent = state.isDark ? '☀' : '☾';
@@ -1196,6 +1420,12 @@
       e.preventDefault();
       navigateToPage('keymap');
     });
+    if ($('nav-api')) {
+      $('nav-api').addEventListener('click', function (e) {
+        e.preventDefault();
+        navigateToPage('api');
+      });
+    }
     $('nav-barnabodha').addEventListener('click', function (e) {
       e.preventDefault();
       navigateToPage('studio', 'barnabodha-explorer');
@@ -1215,15 +1445,30 @@
     $('mobile-tab-keymap').addEventListener('click', function () {
       navigateToPage('keymap');
     });
+    if ($('mobile-tab-api')) {
+      $('mobile-tab-api').addEventListener('click', function () {
+        navigateToPage('api');
+      });
+    }
     $('open-keymap-from-guide-btn').addEventListener('click', function () {
       navigateToPage('keymap');
     });
     $('keymap-back-btn').addEventListener('click', function () {
       navigateToPage('studio');
     });
+    if ($('api-back-btn')) {
+      $('api-back-btn').addEventListener('click', function () {
+        navigateToPage('studio');
+      });
+    }
 
     window.addEventListener('hashchange', function () {
-      state.activePage = window.location.hash === '#typing-chart' ? 'keymap' : 'studio';
+      state.activePage =
+        window.location.hash === '#typing-chart'
+          ? 'keymap'
+          : window.location.hash === '#api'
+          ? 'api'
+          : 'studio';
       renderPageVisibility();
     });
 
@@ -1250,6 +1495,49 @@
     $('keymap-lang-en-btn').addEventListener('click', function () {
       setLang('en');
     });
+    if ($('api-lang-or-btn')) {
+      $('api-lang-or-btn').addEventListener('click', function () {
+        setLang('or');
+      });
+    }
+    if ($('api-lang-en-btn')) {
+      $('api-lang-en-btn').addEventListener('click', function () {
+        setLang('en');
+      });
+    }
+    if ($('api-test-form')) {
+      $('api-test-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        runApiTest($('api-test-input').value);
+      });
+    }
+    if ($('api-test-input')) {
+      $('api-test-input').addEventListener('input', function (e) {
+        state.apiTestWord = e.target.value;
+      });
+    }
+    if ($('api-copy-json-btn')) {
+      $('api-copy-json-btn').addEventListener('click', function () {
+        copyToClipboard($('api-json-preview').textContent || '');
+        state.apiCopiedId = 'json-out';
+        renderApiPage();
+        setTimeout(function () {
+          state.apiCopiedId = null;
+          renderApiPage();
+        }, 1600);
+      });
+    }
+    if ($('api-copy-code-btn')) {
+      $('api-copy-code-btn').addEventListener('click', function () {
+        copyToClipboard($('api-code-preview').textContent || '');
+        state.apiCopiedId = 'code-' + state.apiCodeTab;
+        renderApiPage();
+        setTimeout(function () {
+          state.apiCopiedId = null;
+          renderApiPage();
+        }, 1600);
+      });
+    }
 
     function setEngine(mode) {
       state.engineMode = mode;
@@ -1430,7 +1718,7 @@
     });
 
     // Image fallback to Odia "ଓ" badge
-    ['powered-app-icon', 'kids-app-icon', 'sticky-app-icon'].forEach(function (imgId) {
+    ['powered-app-icon', 'kids-app-icon', 'sticky-app-icon', 'api-app-icon'].forEach(function (imgId) {
       var img = $(imgId);
       if (!img) return;
       img.addEventListener('error', function () {
@@ -1473,11 +1761,15 @@
       if (state.typingMode !== 'odia') return;
 
       if (e.key === '.') {
-        e.preventDefault();
-        if (state.activeMatch && state.suggestions.length > 0) {
-          acceptSuggestion(state.selectedIndex, ' । ');
-        } else {
-          insertAtCursor('।', false);
+        if (
+          state.activeMatch &&
+          state.suggestions.length > 0 &&
+          state.activeMatch.word !== '.' &&
+          !/^\d+$/.test(state.activeMatch.word)
+        ) {
+          e.preventDefault();
+          acceptSuggestion(state.selectedIndex, '.');
+          computeSuggestions();
         }
         return;
       }
@@ -1502,11 +1794,11 @@
         renderSuggestionDock();
         return;
       }
-      if (['1', '2', '3', '4', '5'].includes(e.key)) {
-        var idx = Number(e.key) - 1;
+      if (['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].includes(e.key)) {
+        var idx = e.key === '0' ? 9 : Number(e.key) - 1;
         if (state.suggestions[idx]) {
           e.preventDefault();
-          acceptSuggestion(idx, ' ');
+          acceptSuggestion(idx, state.suggestions[idx] === '.' ? '' : ' ');
           return;
         }
       }
@@ -1545,6 +1837,7 @@
           if (
             matchBeforeDot &&
             matchBeforeDot.endIndex === newCaret - 1 &&
+            !/^\d+$/.test(matchBeforeDot.word) &&
             state.dismissedMatchKey !== matchBeforeDot.startIndex + ':' + matchBeforeDot.word
           ) {
             var chosenDot =
@@ -1557,7 +1850,7 @@
               pushUndo(state.text, state.cursorPos);
               var beforeDot = newVal.slice(0, matchBeforeDot.startIndex);
               var afterDot = newVal.slice(newCaret);
-              var repDot = chosenDot + ' । ';
+              var repDot = chosenDot + '.';
               state.text = beforeDot + repDot + afterDot;
               state.cursorPos = beforeDot.length + repDot.length;
               state.activeMatch = null;
@@ -1567,18 +1860,17 @@
               logWrittenHistory(chosenDot);
               syncEditorUI();
               renderHistoryAndNotes();
+              computeSuggestions();
               focusEditorAt(state.cursorPos);
               return;
             }
           }
           pushUndo(state.text, state.cursorPos);
-          var bDot = newVal.slice(0, newCaret - 1);
-          var aDot = newVal.slice(newCaret);
-          state.text = bDot + '।' + aDot;
-          state.cursorPos = bDot.length + 1;
+          state.text = newVal;
+          state.cursorPos = newCaret;
           saveStorage(STORAGE_TEXT_KEY, state.text);
           syncEditorUI();
-          focusEditorAt(state.cursorPos);
+          computeSuggestions();
           return;
         }
 

@@ -13,6 +13,64 @@ async function startServer() {
 
   app.use(express.json());
 
+  app.use('/api/v1', (req, res, next) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
+    if (req.method === 'OPTIONS') {
+      res.status(204).end();
+      return;
+    }
+    next();
+  });
+
+  const handleApiV1 = (req, res) => {
+    const rawWord =
+      typeof req.params.word === 'string' && req.params.word.length > 0
+        ? req.params.word
+        : String(req.query.word || '');
+    const word = rawWord.trim();
+    const limitParam = Number(req.query.limit);
+    const limit = Number.isFinite(limitParam)
+      ? Math.min(Math.max(Math.trunc(limitParam), 1), 15)
+      : 10;
+
+    if (!word) {
+      res.json({
+        name: 'Odia Typing Tool Instant Transliteration API',
+        version: 'v1',
+        endpoint: '/api/v1/{word}',
+        example: '/api/v1/namaskara',
+        dataset: '/data.json',
+        poweredBy: 'Odia Bhasa App',
+        appUrl: 'https://imsbg.github.io/odiabhasa/',
+      });
+      return;
+    }
+
+    const result = getLocalOdiaSuggestions(word, limit);
+    res.json({
+      input: word,
+      output: result.suggestions[0] || '',
+      suggestions: result.suggestions,
+      source: result.source,
+      poweredBy: 'Odia Bhasa App',
+      appUrl: 'https://imsbg.github.io/odiabhasa/',
+    });
+  };
+
+  app.get('/api/v1', handleApiV1);
+  app.get('/api/v1/:word', handleApiV1);
+
+  app.get('/data.json', (req, res, next) => {
+    if ('import' in req.query || 'url' in req.query || 'raw' in req.query) {
+      next();
+      return;
+    }
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.sendFile(path.join(__dirname, 'data.json'));
+  });
+
   app.get('/api/transliterate', async (req, res) => {
     const word = String(req.query.word || '').trim();
     if (!word) {
@@ -20,7 +78,7 @@ async function startServer() {
       return;
     }
 
-    const localResult = getLocalOdiaSuggestions(word, 5);
+    const localResult = getLocalOdiaSuggestions(word, 10);
 
     try {
       const controller = new AbortController();
@@ -42,7 +100,7 @@ async function startServer() {
             new Set([...data.suggestions, ...localResult.suggestions])
           );
           res.json({
-            suggestions: merged.slice(0, 5),
+            suggestions: merged.slice(0, 10),
             source: 'odiatyping-api',
           });
           return;

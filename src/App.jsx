@@ -9,6 +9,7 @@ import { UI_STRINGS, toOdiaNumerals } from './data/odiaScriptData.js';
 import { BarnabodhaExplorer } from './components/BarnabodhaExplorer.jsx';
 import { SavedSnippetsPanel } from './components/SavedSnippetsPanel.jsx';
 import { TypingKeymapPage } from './components/TypingKeymapPage.jsx';
+import { ApiDocsPage } from './components/ApiDocsPage.jsx';
 import {
   Copy,
   Check,
@@ -28,10 +29,12 @@ import {
   Share2,
   Keyboard,
   Home,
+  Code2,
 } from 'lucide-react';
 
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa';
 const APP_ICON_URL = 'https://imsbg.github.io/odiabhasa/images/app.png';
+const GITHUB_REPO_URL = 'https://github.com/imsbg/Odia-Typing-Tool';
 
 const STORAGE_TEXT_KEY = 'odia_typing_draft_v3';
 const STORAGE_SNIPPETS_KEY = 'odia_typing_snippets_v3';
@@ -185,6 +188,9 @@ export default function App() {
       if (window.location.hash === '#typing-chart') {
         return 'keymap';
       }
+      if (window.location.hash === '#api') {
+        return 'api';
+      }
     }
     return 'studio';
   });
@@ -195,6 +201,8 @@ export default function App() {
         setActivePage('404');
       } else if (window.location.hash === '#typing-chart') {
         setActivePage('keymap');
+      } else if (window.location.hash === '#api') {
+        setActivePage('api');
       } else {
         setActivePage('studio');
       }
@@ -273,8 +281,8 @@ export default function App() {
 
     setActiveMatch(match);
 
-    // 1. Instant synchronous local suggestions
-    const localRes = getLocalOdiaSuggestions(match.word, 5);
+    // 1. Instant synchronous local suggestions (up to 10 maximum possibilities)
+    const localRes = getLocalOdiaSuggestions(match.word, 10);
     setSuggestions(localRes.suggestions);
     setSelectedIndex(0);
 
@@ -288,7 +296,8 @@ export default function App() {
       const modeRes = await fetchOdiaSuggestionsByMode(
         match.word,
         engineMode,
-        controller.signal
+        controller.signal,
+        10
       );
       if (!controller.signal.aborted && modeRes.suggestions.length > 0) {
         setSuggestions(modeRes.suggestions);
@@ -320,20 +329,28 @@ export default function App() {
       if (!activeMatch || !suggestions[index]) return false;
 
       const chosen = suggestions[index];
+      const effectiveTrailing =
+        chosen === '.' && trailingChar === ' ' ? '' : trailingChar;
       pushUndo(text, cursorPos);
       const { newText, newCursorPos } = applySuggestionToText(
         text,
         activeMatch,
         chosen,
-        trailingChar
+        effectiveTrailing
       );
+
+      if (chosen === '.' && effectiveTrailing === '') {
+        setDismissedMatchKey(`${activeMatch.startIndex}:.`);
+      }
 
       setText(newText);
       setCursorPos(newCursorPos);
       setActiveMatch(null);
       setSuggestions([]);
       setSelectedIndex(0);
-      logWrittenHistory(chosen);
+      if (chosen !== '.') {
+        logWrittenHistory(chosen);
+      }
       focusEditorAt(newCursorPos);
 
       return true;
@@ -388,6 +405,8 @@ export default function App() {
       const targetHash =
         page === 'keymap'
           ? '#typing-chart'
+          : page === 'api'
+          ? '#api'
           : page === '404'
           ? '#404'
           : sectionId
@@ -398,7 +417,7 @@ export default function App() {
       }
     }
     requestAnimationFrame(() => {
-      if (page === 'keymap' || !sectionId) {
+      if (page === 'keymap' || page === 'api' || !sectionId) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         const el = document.getElementById(sectionId);
@@ -451,13 +470,16 @@ export default function App() {
       return;
     }
 
-    // Convert "." to Odia full stop "।" anywhere in Odia mode
+    // Handle "." -> commit active Roman word followed by ".", or show ['।', '.'] choices
     if (e.key === '.') {
-      e.preventDefault();
-      if (activeMatch && suggestions.length > 0) {
-        acceptSuggestion(selectedIndex, ' । ');
-      } else {
-        handleInsertAtCursor('।', false);
+      if (
+        activeMatch &&
+        suggestions.length > 0 &&
+        activeMatch.word !== '.' &&
+        !/^\d+$/.test(activeMatch.word)
+      ) {
+        e.preventDefault();
+        acceptSuggestion(selectedIndex, '.');
       }
       return;
     }
@@ -484,8 +506,8 @@ export default function App() {
       return;
     }
 
-    if (['1', '2', '3', '4', '5'].includes(e.key)) {
-      const idx = Number(e.key) - 1;
+    if (['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].includes(e.key)) {
+      const idx = e.key === '0' ? 9 : Number(e.key) - 1;
       if (suggestions[idx]) {
         e.preventDefault();
         acceptSuggestion(idx, ' ');
@@ -522,12 +544,13 @@ export default function App() {
     if (typingMode === 'odia' && newCaret > 0 && newVal !== text && !isSimpleDeletion) {
       const insertedChar = newVal[newCaret - 1];
 
-      // 1. Handle "." anywhere -> Odia full stop "।"
+      // 1. Handle "." on virtual keyboards -> commit preceding Roman word + ".", leaving "." active for ['।', '.'] choices
       if (insertedChar === '.') {
         const matchBeforeDot = extractActiveRomanWord(newVal, newCaret - 1);
         if (
           matchBeforeDot &&
           matchBeforeDot.endIndex === newCaret - 1 &&
+          !/^\d+$/.test(matchBeforeDot.word) &&
           dismissedMatchKey !== `${matchBeforeDot.startIndex}:${matchBeforeDot.word}`
         ) {
           const chosen =
@@ -541,7 +564,7 @@ export default function App() {
             pushUndo(text, cursorPos);
             const before = newVal.slice(0, matchBeforeDot.startIndex);
             const after = newVal.slice(newCaret);
-            const replacement = `${chosen} । `;
+            const replacement = `${chosen}.`;
             const updatedText = `${before}${replacement}${after}`;
             const updatedPos = before.length + replacement.length;
 
@@ -556,15 +579,10 @@ export default function App() {
           }
         }
 
-        // Plain "." -> "।"
+        // Plain "." falls through so text keeps "." and useEffect shows ['।', '.'] suggestions
         pushUndo(text, cursorPos);
-        const beforeDot = newVal.slice(0, newCaret - 1);
-        const afterDot = newVal.slice(newCaret);
-        const updatedText = `${beforeDot}।${afterDot}`;
-        const updatedPos = beforeDot.length + 1;
-        setText(updatedText);
-        setCursorPos(updatedPos);
-        focusEditorAt(updatedPos);
+        setText(newVal);
+        setCursorPos(newCaret);
         return;
       }
 
@@ -826,6 +844,20 @@ export default function App() {
               {t.navKeymap}
             </a>
             <a
+              href="#api"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToPage('api');
+              }}
+              className={`transition-colors whitespace-nowrap shrink-0 ${
+                activePage === 'api'
+                  ? 'text-orange-700 dark:text-orange-400 font-semibold underline decoration-orange-600 underline-offset-4'
+                  : 'hover:text-orange-700 dark:hover:text-orange-400'
+              }`}
+            >
+              {t.navApi}
+            </a>
+            <a
               href="#barnabodha-explorer"
               onClick={(e) => {
                 e.preventDefault();
@@ -857,8 +889,26 @@ export default function App() {
             </a>
           </nav>
 
-          {/* Zone 3: Top Download Button + Theme Toggle */}
+          {/* Zone 3: Desktop GitHub Icon + Top Download Button + Theme Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              id="desktop-github-link"
+              aria-label={t.githubAriaLabel}
+              title={t.githubAriaLabel}
+              className="hidden lg:inline-flex items-center justify-center p-2 rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-stone-700 dark:text-slate-200 hover:border-orange-500 hover:text-orange-700 dark:hover:text-orange-400 transition-colors shrink-0"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="w-4 h-4 fill-current shrink-0"
+                aria-hidden="true"
+              >
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </a>
+
             <a
               href={PLAY_STORE_URL}
               target="_blank"
@@ -894,17 +944,17 @@ export default function App() {
 
       {/* Main Content Container */}
       <main className="flex-1 max-w-[1380px] w-full mx-auto px-2.5 sm:px-6 py-3 sm:py-6 space-y-4 sm:space-y-6">
-        {/* Mobile & Tablet Page Switcher (Studio vs Typing Chart Keymap) */}
+        {/* Mobile & Tablet Page Switcher (Studio vs Typing Chart Keymap vs API) */}
         <div
           role="navigation"
           aria-label="Mobile Page Switcher"
-          className="lg:hidden grid grid-cols-2 gap-1.5 p-1 bg-stone-200/80 dark:bg-slate-800 rounded-xl"
+          className="lg:hidden grid grid-cols-3 gap-1.5 p-1 bg-stone-200/80 dark:bg-slate-800 rounded-xl"
         >
           <button
             type="button"
             onClick={() => navigateToPage('studio')}
             aria-current={activePage === 'studio' ? 'page' : undefined}
-            className={`px-3 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap font-odia ${
+            className={`px-2.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap truncate font-odia ${
               activePage === 'studio'
                 ? 'bg-orange-700 text-white shadow-xs'
                 : 'text-stone-700 dark:text-slate-300'
@@ -916,14 +966,27 @@ export default function App() {
             type="button"
             onClick={() => navigateToPage('keymap')}
             aria-current={activePage === 'keymap' ? 'page' : undefined}
-            className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap font-odia ${
+            className={`inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap truncate font-odia ${
               activePage === 'keymap'
                 ? 'bg-orange-700 text-white shadow-xs'
                 : 'text-stone-700 dark:text-slate-300'
             }`}
           >
             <Keyboard className="w-3.5 h-3.5 shrink-0" />
-            <span>{t.navKeymap}</span>
+            <span className="truncate">{t.navKeymap}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => navigateToPage('api')}
+            aria-current={activePage === 'api' ? 'page' : undefined}
+            className={`inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap truncate font-odia ${
+              activePage === 'api'
+                ? 'bg-orange-700 text-white shadow-xs'
+                : 'text-stone-700 dark:text-slate-300'
+            }`}
+          >
+            <Code2 className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">{t.navApi}</span>
           </button>
         </div>
 
@@ -970,6 +1033,12 @@ export default function App() {
             onSetUiLang={setUiLang}
             onBackToStudio={() => navigateToPage('studio')}
             onTryInStudio={handleTryFromKeymap}
+          />
+        ) : activePage === 'api' ? (
+          <ApiDocsPage
+            uiLang={uiLang}
+            onSetUiLang={setUiLang}
+            onBackToStudio={() => navigateToPage('studio')}
           />
         ) : (
           <>

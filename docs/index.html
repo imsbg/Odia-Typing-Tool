@@ -57,7 +57,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lora:wght@600;700&family=Noto+Sans+Oriya:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261212b" />
+    <link rel="stylesheet" href="./styles.css?v=20261214b" />
   </head>
   <body>
     <div id="app-root" class="app-shell">
@@ -73,12 +73,25 @@
           <nav aria-label="Primary Navigation" class="desktop-nav font-odia">
             <a href="#studio-workspace" data-nav="studio" class="nav-link active" id="nav-studio"></a>
             <a href="#typing-chart" data-nav="keymap" class="nav-link" id="nav-keymap"></a>
+            <a href="#api" data-nav="api" class="nav-link" id="nav-api"></a>
             <a href="#barnabodha-explorer" data-nav="barnabodha" class="nav-link" id="nav-barnabodha"></a>
             <a href="#typing-history" data-nav="history" class="nav-link" id="nav-history"></a>
             <a href="#phrases-and-snippets" data-nav="phrases" class="nav-link" id="nav-templates"></a>
           </nav>
 
           <div class="header-actions">
+            <a
+              href="https://github.com/imsbg/Odia-Typing-Tool"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="desktop-github-link"
+              aria-label="Open Source on GitHub"
+              title="Open Source on GitHub"
+              class="btn-outline desktop-only-btn"
+            >
+              <svg viewBox="0 0 24 24" class="icon-sm" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </a>
+
             <a
               href="https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa"
               target="_blank"
@@ -104,6 +117,7 @@
         <div role="navigation" aria-label="Mobile Page Switcher" class="mobile-page-switcher">
           <button type="button" id="mobile-tab-studio" class="mobile-switch-btn active font-odia"></button>
           <button type="button" id="mobile-tab-keymap" class="mobile-switch-btn font-odia"></button>
+          <button type="button" id="mobile-tab-api" class="mobile-switch-btn font-odia"></button>
         </div>
 
         <!-- VIEW 1: STUDIO VIEW -->
@@ -402,6 +416,118 @@
             </section>
           </div>
         </div>
+        <!-- VIEW 3: DEDICATED API DOCS PAGE -->
+        <div id="api-view" class="view-section hidden">
+          <div id="api-docs-page" class="keymap-page-stack">
+            <section aria-label="Odia Typing API Header" class="card section-card">
+              <div class="keymap-topbar">
+                <button type="button" id="api-back-btn" class="btn-outline font-odia"></button>
+                <div role="group" aria-label="API Language Switch" class="segmented-group">
+                  <button type="button" id="api-lang-or-btn" class="seg-btn font-odia"></button>
+                  <button type="button" id="api-lang-en-btn" class="seg-btn font-odia"></button>
+                </div>
+              </div>
+
+              <div class="keymap-heading-block">
+                <h1 id="api-page-title" class="hero-title font-serif-display font-odia"></h1>
+                <p id="api-page-subtitle" class="hero-subtitle font-odia"></p>
+              </div>
+
+              <div class="api-endpoint-meta">
+                <span class="muted-meta">Endpoint:</span>
+                <code class="api-badge-code font-mono-tabular">GET https://odiabhasa.cv/api/v1/{word}</code>
+                <span class="muted-meta">CORS: * · Instant JSON · Free Forever</span>
+              </div>
+            </section>
+
+            <div class="mission-grid">
+              <section aria-label="Live API Tester" class="card section-card">
+                <div class="section-header-row">
+                  <h2 id="api-tester-title" class="panel-title font-odia"></h2>
+                  <button type="button" id="api-copy-json-btn" class="btn-outline-sm font-odia"></button>
+                </div>
+
+                <form id="api-test-form" class="api-form">
+                  <input type="text" id="api-test-input" value="namaskara" placeholder="namaskara" aria-label="Word to transliterate" class="search-input api-input font-mono-tabular" />
+                  <button type="submit" id="api-test-submit" class="btn-primary font-odia"></button>
+                </form>
+
+                <div id="api-sample-chips" class="api-samples-row"></div>
+                <div id="api-request-url" class="muted-meta font-mono-tabular api-url-line"></div>
+                <pre id="api-json-preview" class="api-code-pre font-mono-tabular"></pre>
+              </section>
+
+              <section aria-label="API Endpoints and Default Dataset" class="card section-card">
+                <div class="section-header-block">
+                  <h2 id="api-endpoints-title" class="panel-title font-odia"></h2>
+                </div>
+
+                <div class="api-endpoints-stack">
+                  <div class="api-endpoint-card">
+                    <div class="api-method-path font-mono-tabular">GET /api/v1/:word</div>
+                    <p class="panel-subtitle">
+                      Instant transliteration JSON for any word (e.g. <code>/api/v1/namaskara</code>, <code>/api/v1/sadharana</code>).
+                    </p>
+                  </div>
+
+                  <div class="api-endpoint-card">
+                    <div class="api-method-path font-mono-tabular">GET /api/v1?word=.&amp;limit=5</div>
+                    <p class="panel-subtitle">
+                      Query parameter mode with optional <code>limit</code> (1-10). Supports dot <code>.</code> returning <span class="font-odia">["।", "."]</span>.
+                    </p>
+                  </div>
+
+                  <div class="api-endpoint-card">
+                    <div id="api-dataset-title" class="guide-item-title font-odia"></div>
+                    <p id="api-dataset-desc" class="panel-subtitle font-odia"></p>
+                    <a href="./data.json" target="_blank" rel="noopener noreferrer" id="api-dataset-link" class="api-inline-link font-odia"></a>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <section aria-label="API Usage Code Examples" class="card section-card">
+              <div class="section-header-row">
+                <h2 id="api-examples-title" class="panel-title font-odia"></h2>
+                <div role="tablist" aria-label="Code Example Languages" id="api-code-tabs" class="category-tabs"></div>
+              </div>
+
+              <div class="api-code-wrap">
+                <button type="button" id="api-copy-code-btn" class="btn-outline-sm api-copy-code-btn font-odia"></button>
+                <pre id="api-code-preview" class="api-code-pre font-mono-tabular"></pre>
+              </div>
+            </section>
+
+            <section id="api-powered-by-banner" aria-label="Powered by Odia Bhasa App" class="kids-banner-card">
+              <div class="powered-info">
+                <img
+                  id="api-app-icon"
+                  src="https://imsbg.github.io/odiabhasa/images/app.png"
+                  alt="Odia Bhasa App"
+                  referrerpolicy="no-referrer"
+                  class="app-icon-lg"
+                />
+                <div class="powered-text">
+                  <h2 class="powered-title">Powered by Odia Bhasa App</h2>
+                  <p id="api-powered-tagline" class="powered-tagline font-odia"></p>
+                  <a
+                    href="https://imsbg.github.io/odiabhasa/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="api-inline-link font-mono-tabular"
+                  >https://imsbg.github.io/odiabhasa/</a>
+                </div>
+              </div>
+              <a
+                href="https://imsbg.github.io/odiabhasa/"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="api-visit-website-btn"
+                class="btn-primary font-odia"
+              ></a>
+            </section>
+          </div>
+        </div>
       </main>
 
       <!-- Footer -->
@@ -442,8 +568,8 @@
       </div>
     </div>
 
-    <script defer src="./js/odiaData.js?v=20261212b"></script>
-    <script defer src="./js/odiaEngine.js?v=20261212b"></script>
-    <script defer src="./js/app.js?v=20261212b"></script>
+    <script defer src="./js/odiaData.js?v=20261214b"></script>
+    <script defer src="./js/odiaEngine.js?v=20261214b"></script>
+    <script defer src="./js/app.js?v=20261214b"></script>
   </body>
 </html>

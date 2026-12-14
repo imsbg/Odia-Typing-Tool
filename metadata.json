@@ -1,6 +1,0 @@
-{
-  "name": "Odia Typing — English to Odia Phonetic Transliteration & Predictive Editor",
-  "description": "Free English to Odia typing tool with real-time phonetic transliteration, predictive Odia script suggestions, virtual keyboard, and dark mode.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

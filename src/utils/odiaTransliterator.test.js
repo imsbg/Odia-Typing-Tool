@@ -84,6 +84,47 @@ test('Canonical examples including k -> କ/କ୍, thik -> ଠିକ/ଥିକ/
   assert.ok(transliterateAlgorithmic('barna').includes('ବର୍ଣ୍ଣ'));
   assert.ok(transliterateAlgorithmic('sampurnna').includes('ସମ୍ପୁର୍ଣ୍ଣ') || transliterateAlgorithmic('sampurnna').includes('ସମ୍ପୂର୍ଣ୍ଣ'));
 
+  // Retroflex ଣ & sadharana multiple possibilities
+  const sadharana = getLocalOdiaSuggestions('sadharana', 5);
+  assert.equal(sadharana.suggestions[0], 'ସାଧାରଣ');
+  assert.ok(sadharana.suggestions.length >= 2, `Expected multiple possibilities for sadharana, got: ${sadharana.suggestions.join(', ')}`);
+  const algSadharana = transliterateAlgorithmic('sadharana');
+  assert.ok(algSadharana.includes('ସାଧାରଣ'), `Algorithmic sadharana should include ସାଧାରଣ: ${algSadharana.join(', ')}`);
+  assert.ok(algSadharana.includes('ସଧାରଣ'), `Algorithmic sadharana should include ସଧାରଣ: ${algSadharana.join(', ')}`);
+
+  assert.equal(getLocalOdiaSuggestions('karana').suggestions[0], 'କାରଣ');
+  assert.ok(getLocalOdiaSuggestions('karana').suggestions.includes('କରଣ'));
+  assert.equal(getLocalOdiaSuggestions('prana').suggestions[0], 'ପ୍ରାଣ');
+  assert.equal(getLocalOdiaSuggestions('pramana').suggestions[0], 'ପ୍ରମାଣ');
+
+  const nSugg = getLocalOdiaSuggestions('n', 5).suggestions;
+  assert.ok(nSugg.includes('ନ') && nSugg.includes('ଣ'), `Expected ନ and ଣ in n suggestions: ${nSugg.join(', ')}`);
+  const naSugg = getLocalOdiaSuggestions('na', 5).suggestions;
+  assert.ok(naSugg.includes('ନା') && naSugg.includes('ଣ') && naSugg.includes('ଣା'), `Expected ନା, ଣ, ଣା in na suggestions: ${naSugg.join(', ')}`);
+
+  // Combined Anusvara (ଂ) + Retroflex (ଣ) & sanskarana maximum possibilities
+  const sanskarana = getLocalOdiaSuggestions('sanskarana', 10);
+  assert.equal(sanskarana.suggestions[0], 'ସଂସ୍କରଣ');
+  assert.ok(sanskarana.suggestions.includes('ସଂସ୍କାରଣ'), `Expected ସଂସ୍କାରଣ: ${sanskarana.suggestions.join(', ')}`);
+  assert.ok(sanskarana.suggestions.includes('ସଂସ୍କାର'), `Expected ସଂସ୍କାର: ${sanskarana.suggestions.join(', ')}`);
+  assert.ok(sanskarana.suggestions.length >= 8, `Expected >= 8 maximum possibilities for sanskarana, got ${sanskarana.suggestions.length}`);
+
+  const algSanskarana = transliterateAlgorithmic('sanskarana');
+  assert.ok(algSanskarana.includes('ସଂସ୍କରଣ'), `Algorithmic sanskarana should include ସଂସ୍କରଣ: ${algSanskarana.join(', ')}`);
+  assert.ok(algSanskarana.includes('ସଂସ୍କାରଣ'), `Algorithmic sanskarana should include ସଂସ୍କାରଣ: ${algSanskarana.join(', ')}`);
+  assert.ok(algSanskarana.includes('ସଂସ୍କରନ'), `Algorithmic sanskarana should include ସଂସ୍କରନ: ${algSanskarana.join(', ')}`);
+
+  const algSanrakshana = transliterateAlgorithmic('sanrakshana');
+  assert.ok(algSanrakshana.includes('ସଂରକ୍ଷଣ'), `Algorithmic sanrakshana should include ସଂରକ୍ଷଣ: ${algSanrakshana.join(', ')}`);
+  assert.equal(getLocalOdiaSuggestions('sanskruta').suggestions[0], 'ସଂସ୍କୃତ');
+  assert.equal(getLocalOdiaSuggestions('sanshodhana').suggestions[0], 'ସଂଶୋଧନ');
+  assert.equal(getLocalOdiaSuggestions('sankalana').suggestions[0], 'ସଂକଳନ');
+
+  // Dot '.' must show both Odia full stop '।' and regular '.'
+  const dotRes = getLocalOdiaSuggestions('.', 5);
+  assert.deepEqual(dotRes.suggestions, ['।', '.']);
+  assert.deepEqual(transliterateAlgorithmic('.'), ['।', '.']);
+
   // Ensure archaic ଵ is removed from Barnabodha dataset
   assert.equal(
     BARNABODHA_DATA.byanjanabarna.some((item) => item.char === 'ଵ'),
@@ -98,6 +139,9 @@ test('Engine modes (default, hybrid, both) work and default to both', async () =
 
   const bothRes = await fetchOdiaSuggestionsByMode('odisha');
   assert.ok(bothRes.suggestions.includes('ଓଡ଼ିଶା'));
+
+  const dotBothRes = await fetchOdiaSuggestionsByMode('.', 'both');
+  assert.deepEqual(dotBothRes.suggestions, ['।', '.']);
 });
 
 test('Barnabodha dataset includes all 6 categories with numerals 0-9 only', () => {
@@ -128,6 +172,7 @@ test('Odia UI strings contain zero English letters, zero brackets, correct ସ�
   // Scan all source files for any accidental Devanagari (\u0900-\u097F) or Bengali (\u0980-\u09FF) characters
   const filesToScan = [
     'src/App.jsx',
+    'src/components/ApiDocsPage.jsx',
     'src/components/BarnabodhaExplorer.jsx',
     'src/components/SavedSnippetsPanel.jsx',
     'src/components/TypingKeymapPage.jsx',
@@ -148,7 +193,7 @@ test('Odia UI strings contain zero English letters, zero brackets, correct ସ�
   }
 });
 
-test('All dictionary entries and active word helpers work cleanly', () => {
+test('All dictionary entries, data.json files, and active word helpers work cleanly', () => {
   const validOdiaPattern = /^[\u0B00-\u0B7F\s’'।॥]+$/;
   for (const [key, values] of Object.entries(ODIA_DICTIONARY)) {
     assert.match(key, /^[a-z0-9]+$/);
@@ -161,12 +206,30 @@ test('All dictionary entries and active word helpers work cleanly', () => {
     }
   }
 
+  const rootData = fs.readFileSync(path.resolve(process.cwd(), 'data.json'), 'utf8');
+  const publicData = fs.readFileSync(path.resolve(process.cwd(), 'public/data.json'), 'utf8');
+  const docsData = fs.readFileSync(path.resolve(process.cwd(), 'docs/data.json'), 'utf8');
+  assert.equal(rootData, publicData);
+  assert.equal(rootData, docsData);
+  const parsed = JSON.parse(rootData);
+  assert.deepEqual(parsed.punctuation['.'], ['।', '.']);
+  assert.equal(parsed.poweredBy, 'Odia Bhasa App');
+  assert.equal(parsed.appUrl, 'https://imsbg.github.io/odiabhasa/');
+
   const text = 'ନମସ୍କାର odisha';
   const match = extractActiveRomanWord(text, text.length);
   assert.ok(match);
   assert.equal(match.word, 'odisha');
   const replaced = applySuggestionToText(text, match, 'ଓଡ଼ିଶା', ' ');
   assert.equal(replaced.newText, 'ନମସ୍କାର ଓଡ଼ିଶା ');
+
+  // Dot active word matching: matches '.' and 'ନମସ୍କାର.', rejects '3.' and '..'
+  const dotMatch1 = extractActiveRomanWord('.', 1);
+  assert.equal(dotMatch1?.word, '.');
+  const dotMatch2 = extractActiveRomanWord('ନମସ୍କାର.', 8);
+  assert.equal(dotMatch2?.word, '.');
+  assert.equal(extractActiveRomanWord('3.', 2), null);
+  assert.equal(extractActiveRomanWord('..', 2), null);
 });
 
 test('Standalone GitHub Pages /docs bundle works cleanly in pure JS with zero Devanagari/Bengali chars or archaic ଵ', () => {
@@ -214,6 +277,17 @@ test('Standalone GitHub Pages /docs bundle works cleanly in pure JS with zero De
   assert.equal(sandbox.OdiaTool.getLocalOdiaSuggestions('sampurna').suggestions[0], 'ସମ୍ପୂର୍ଣ୍ଣ');
   assert.equal(sandbox.OdiaTool.getLocalOdiaSuggestions('sampurnna').suggestions[0], 'ସମ୍ପୂର୍ଣ୍ଣ');
   assert.equal(sandbox.OdiaTool.getLocalOdiaSuggestions('rnna').suggestions[0], 'ର୍ଣ୍ଣ');
+  assert.equal(sandbox.OdiaTool.getLocalOdiaSuggestions('sadharana').suggestions[0], 'ସାଧାରଣ');
+  assert.ok(sandbox.OdiaTool.getLocalOdiaSuggestions('sadharana').suggestions.includes('ସଧାରଣ'));
+  assert.equal(sandbox.OdiaTool.getLocalOdiaSuggestions('karana').suggestions[0], 'କାରଣ');
+  assert.ok(sandbox.OdiaTool.getLocalOdiaSuggestions('n').suggestions.includes('ଣ'));
+  const docsSanskarana = sandbox.OdiaTool.getLocalOdiaSuggestions('sanskarana', 10).suggestions;
+  assert.equal(docsSanskarana[0], 'ସଂସ୍କରଣ');
+  assert.ok(docsSanskarana.includes('ସଂସ୍କାରଣ') && docsSanskarana.length >= 8);
+  assert.ok(sandbox.OdiaTool.transliterateAlgorithmic('sanskarana').includes('ସଂସ୍କରଣ'));
+  assert.ok(sandbox.OdiaTool.transliterateAlgorithmic('sanskarana').includes('ସଂସ୍କାରଣ'));
+  assert.deepEqual(Array.from(sandbox.OdiaTool.getLocalOdiaSuggestions('.').suggestions), ['।', '.']);
+  assert.equal(sandbox.OdiaTool.extractActiveRomanWord('.', 1).word, '.');
 
   for (const [key, val] of Object.entries(sandbox.OdiaTool.UI_STRINGS.or)) {
     assert.equal(

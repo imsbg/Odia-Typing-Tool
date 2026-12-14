@@ -25,7 +25,9 @@ const QUICK_COMBINATION_EXAMPLES = [
   { key: 'aangya', odia: 'ଆଜ୍ଞା', word: 'ଆଜ୍ଞା' },
   { key: 'ebn', odia: 'ଏବଂ', word: 'ଓଡ଼ିଆ ଏବଂ ଉତ୍କଳ' },
   { key: 'thik', odia: 'ଠିକ · ଥିକ · ଠିକ୍', word: 'ଠିକ୍ କଥା' },
-  { key: '.', odia: '।', word: 'ପୂର୍ଣ୍ଣଚ୍ଛେଦ' },
+  { key: 'sadharana', odia: 'ସାଧାରଣ · ସଧାରଣ', word: 'ସାଧାରଣ ଜ୍ଞାନ' },
+  { key: 'sanskarana', odia: 'ସଂସ୍କରଣ · ସଂସ୍କାରଣ', word: 'ନୂଆ ସଂସ୍କରଣ' },
+  { key: '.', odia: '। · .', word: 'ପୂର୍ଣ୍ଣଚ୍ଛେଦ' },
 ];
 
 const KEYMAP_CATEGORIES = [
